@@ -1,0 +1,94 @@
+report_type_id: "pader"
+report_name: "Periodic Adverse Drug Experience Report (PADER)"
+regulatory_framework: "FDA 21 CFR 314.80(c)(2)"
+required_data_sources:
+  - "icsr_cases"
+
+metadata_fields:
+  report_cadence: "Annual"
+  target_authority: "US Food and Drug Administration (FDA)"
+
+sections:
+  - section_id: "header"
+    section_number: "1"
+    title: "1. Reporting Period & Administrative Information"
+    required_analyses:
+      - "temporal"
+    prompt_template: "Administrative header for {{ product_name }} covering {{ temporal.period_start }} to {{ temporal.period_end }}."
+    generation_rules:
+      - "State NDA application number, MAH name, reporting period, and approved indications."
+
+  - section_id: "narrative_summary"
+    section_number: "2"
+    title: "2. Narrative Summary and Analysis"
+    required_analyses:
+      - "volume"
+      - "demographics"
+      - "reactions"
+      - "temporal"
+    prompt_template: "Summarize total volume ({{ volume.total_cases }} cases), {{ volume.serious_cases }} serious cases, top reactions, and elderly demographic profile."
+    generation_rules:
+      - "Objective regulatory tone."
+      - "Strict grounding to provided numbers."
+      - "No speculative causal assertions."
+
+  - section_id: "summary_analysis"
+    section_number: "3"
+    title: "3. Summary Analysis of Cases"
+    required_analyses:
+      - "volume"
+      - "demographics"
+    prompt_template: "Detail age stats (mean {{ demographics.age_mean }}), sex distribution, country distribution, and reporter qualifications."
+    generation_rules:
+      - "Include demographics breakdown table."
+      - "Summarize age completeness."
+
+  - section_id: "reaction_analysis"
+    section_number: "4"
+    title: "4. Reaction / Adverse Event Analysis"
+    required_analyses:
+      - "reactions"
+    prompt_template: "Present {{ reactions.total_reaction_occurrences }} reaction tokens across {{ reactions.unique_preferred_terms_count }} PTs."
+    generation_rules:
+      - "Present top PT frequency table."
+      - "Provide deep-dive clinical summaries for unlabelled frequent PTs."
+
+  - section_id: "serious_cases"
+    section_number: "5"
+    title: "5. Serious Cases / 15-Day Alerts"
+    required_analyses:
+      - "volume"
+      - "tabulations"
+    prompt_template: "Evaluate {{ volume.expedited_15day_cases }} 15-day alert reports with FDA Tabulation Table 1 and Table 2."
+    generation_rules:
+      - "Render 21 CFR 314.80 Table 1 and Table 2."
+      - "Summarize fatal case characteristics."
+
+  - section_id: "trends_observations"
+    section_number: "6"
+    title: "6. Trends and Important Observations"
+    required_analyses:
+      - "temporal"
+      - "outcomes"
+    prompt_template: "Analyze monthly receipt patterns (peak: {{ temporal.peak_month }}) and outcome resolutions."
+    generation_rules:
+      - "Monthly distribution table."
+      - "Evaluate recovery rate trajectory."
+
+  - section_id: "history_actions"
+    section_number: "7"
+    title: "7. History of Safety-Related Actions"
+    required_analyses:
+      - "history_of_actions"
+    prompt_template: "State action status: {{ history_of_actions.regulatory_note }}"
+    generation_rules:
+      - "Explicitly confirm no actions or labeling modifications occurred during interval."
+
+  - section_id: "case_index"
+    section_number: "8"
+    title: "8. Case Index / Line Listing"
+    required_analyses:
+      - "case_listing"
+    prompt_template: "Provide structured line listing of indexed cases."
+    generation_rules:
+      - "Indexed case table with Case ID, Receipt Date, Demographics, Reaction, Seriousness."

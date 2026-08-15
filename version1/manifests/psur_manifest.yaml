@@ -1,0 +1,83 @@
+report_type_id: "psur"
+report_name: "Periodic Safety Update Report (PSUR / PBRER)"
+regulatory_framework: "ICH E2C(R2) & EMA GVP Module VII"
+required_data_sources:
+  - "icsr_cases"
+  - "cumulative_exposure"
+  - "ccds_reference_safety_info"
+
+metadata_fields:
+  report_cadence: "Biennial / Annual"
+  target_authority: "European Medicines Agency (EMA) & Health Canada"
+
+sections:
+  - section_id: "executive_summary"
+    section_number: "1"
+    title: "1. Executive Summary"
+    required_analyses:
+      - "volume"
+      - "reactions"
+      - "outcomes"
+    prompt_template: "Executive synthesis of cumulative and interval safety for {{ product_name }}."
+    generation_rules:
+      - "Benefit-risk balance conclusion."
+      - "Summary of key emerging safety signals."
+
+  - section_id: "worldwide_marketing_status"
+    section_number: "2"
+    title: "2. Worldwide Marketing Authorization Status"
+    required_analyses:
+      - "demographics"
+    prompt_template: "List authorized indications, dosage forms, and country authorization dates."
+    generation_rules:
+      - "Regulatory approval timeline."
+
+  - section_id: "actions_safety_reasons"
+    section_number: "3"
+    title: "3. Actions Taken in Reporting Interval for Safety Reasons"
+    required_analyses:
+      - "history_of_actions"
+    prompt_template: "Document regulatory or MAH initiated safety actions."
+    generation_rules:
+      - "Report changes in summary of product characteristics (SmPC)."
+
+  - section_id: "cumulative_interval_exposure"
+    section_number: "4"
+    title: "4. Estimated Cumulative and Interval Patient Exposure"
+    required_analyses:
+      - "volume"
+      - "demographics"
+    prompt_template: "Calculate patient-treatment years and market volume exposure."
+    generation_rules:
+      - "Stratified by age and geographic territory."
+
+  - section_id: "summary_tabulations"
+    section_number: "5"
+    title: "5. Summary Tabulations of Adverse Drug Reactions"
+    required_analyses:
+      - "reactions"
+      - "tabulations"
+    prompt_template: "Interval and cumulative MedDRA System Organ Class and Preferred Term tabulation."
+    generation_rules:
+      - "Display spontaneous vs solicited study cases."
+
+  - section_id: "signal_evaluation"
+    section_number: "6"
+    title: "6. Signal and Risk Evaluation"
+    required_analyses:
+      - "reactions"
+      - "temporal"
+    prompt_template: "Methodological assessment of identified and potential risks."
+    generation_rules:
+      - "Distinguish unvalidated signals from confirmed risks."
+
+  - section_id: "benefit_risk_assessment"
+    section_number: "7"
+    title: "7. Integrated Benefit-Risk Analysis"
+    required_analyses:
+      - "reactions"
+      - "volume"
+      - "outcomes"
+    prompt_template: "Comprehensive benefit-risk integration for {{ product_name }}."
+    generation_rules:
+      - "Confirm favorable benefit-risk profile for approved therapeutic indications."

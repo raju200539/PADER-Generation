@@ -1,0 +1,50 @@
+report_type_id: "dsur"
+report_name: "Development Safety Update Report (DSUR)"
+regulatory_framework: "ICH E2F Guideline"
+required_data_sources:
+  - "clinical_trial_safety_database"
+  - "investigator_brochure"
+
+metadata_fields:
+  report_cadence: "Annual Development Cycle"
+  target_authority: "FDA, EMA, PMDA"
+
+sections:
+  - section_id: "executive_summary"
+    section_number: "1"
+    title: "1. Executive Summary"
+    required_analyses:
+      - "volume"
+      - "reactions"
+    prompt_template: "Development stage safety summary for investigational drug {{ product_name }}."
+    generation_rules:
+      - "Summarize clinical trial progress and newly identified safety findings."
+
+  - section_id: "status_clinical_trials"
+    section_number: "2"
+    title: "2. Worldwide Clinical Trial Program Status"
+    required_analyses:
+      - "volume"
+      - "demographics"
+    prompt_template: "List ongoing and completed clinical trials (Phase 1-3)."
+    generation_rules:
+      - "Subject enrollment counts and exposure metrics."
+
+  - section_id: "significant_safety_findings"
+    section_number: "3"
+    title: "3. Significant Safety Findings from Clinical Trials"
+    required_analyses:
+      - "reactions"
+      - "tabulations"
+    prompt_template: "Evaluation of Suspected Unexpected Serious Adverse Reactions (SUSARs)."
+    generation_rules:
+      - "Detailed analysis of trial discontinuation due to adverse events."
+
+  - section_id: "safety_updates_ib"
+    section_number: "4"
+    title: "4. Updates to Investigator's Brochure and Risk Management"
+    required_analyses:
+      - "history_of_actions"
+    prompt_template: "Summary of changes to Reference Safety Information (RSI)."
+    generation_rules:
+      - "Document changes in dosing, contraindications, or monitoring."

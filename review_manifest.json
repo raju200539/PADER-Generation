@@ -1,0 +1,74 @@
+{
+  "report_product": "Bisoprolol",
+  "report_version": "1.0 (Final Authoring)",
+  "overall_status": "FLAGGED",
+  "decisions": [
+    {
+      "section_id": "header",
+      "is_approved": true,
+      "reviewer_name": "Qualified Pharmacovigilance Reviewer",
+      "reviewer_comments": "Automated compliance check passed.",
+      "reviewed_at": "2026-08-15T08:07:23.248961+00:00"
+    },
+    {
+      "section_id": "narrative_summary",
+      "is_approved": true,
+      "reviewer_name": "Qualified Pharmacovigilance Reviewer",
+      "reviewer_comments": "Automated compliance check passed.",
+      "reviewed_at": "2026-08-15T08:07:23.249421+00:00"
+    },
+    {
+      "section_id": "summary_analysis",
+      "is_approved": true,
+      "reviewer_name": "Qualified Pharmacovigilance Reviewer",
+      "reviewer_comments": "Automated compliance check passed.",
+      "reviewed_at": "2026-08-15T08:07:23.250428+00:00"
+    },
+    {
+      "section_id": "reaction_analysis",
+      "is_approved": false,
+      "reviewer_name": "Qualified Pharmacovigilance Reviewer",
+      "reviewer_comments": "Flagged for manual inspection.",
+      "reviewed_at": "2026-08-15T08:07:23.252077+00:00"
+    },
+    {
+      "section_id": "serious_cases",
+      "is_approved": true,
+      "reviewer_name": "Qualified Pharmacovigilance Reviewer",
+      "reviewer_comments": "Automated compliance check passed.",
+      "reviewed_at": "2026-08-15T08:07:23.252406+00:00"
+    },
+    {
+      "section_id": "trends_observations",
+      "is_approved": true,
+      "reviewer_name": "Qualified Pharmacovigilance Reviewer",
+      "reviewer_comments": "Automated compliance check passed.",
+      "reviewed_at": "2026-08-15T08:07:23.252717+00:00"
+    },
+    {
+      "section_id": "history_actions",
+      "is_approved": true,
+      "reviewer_name": "Qualified Pharmacovigilance Reviewer",
+      "reviewer_comments": "Automated compliance check passed.",
+      "reviewed_at": "2026-08-15T08:07:23.252740+00:00"
+    },
+    {
+      "section_id": "case_index",
+      "is_approved": true,
+      "reviewer_name": "Qualified Pharmacovigilance Reviewer",
+      "reviewer_comments": "Automated compliance check passed.",
+      "reviewed_at": "2026-08-15T08:07:23.262112+00:00"
+    }
+  ],
+  "audit_notes": [
+    "header: Grounding verified (100.0%).",
+    "narrative_summary: Grounding verified (100.0%).",
+    "summary_analysis: Grounding verified (100.0%).",
+    "reaction_analysis: Section flagged due to 1 unverified tokens.",
+    "serious_cases: Grounding verified (100.0%).",
+    "trends_observations: Grounding verified (100.0%).",
+    "history_actions: Grounding verified (100.0%).",
+    "case_index: Grounding verified (100.0%)."
+  ],
+  "signed_off_at": "2026-08-15T08:07:23.262134+00:00"
+}

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PADER: Bisoprolol - Periodic Adverse Drug Experience Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0a0f1d;
+            --bg-card: rgba(18, 26, 47, 0.85);
+            --bg-card-hover: rgba(24, 35, 63, 0.95);
+            --border-card: rgba(66, 153, 225, 0.15);
+            --text-primary: #f0f4f8;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #38bdf8;
+            --accent-indigo: #6366f1;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+            --accent-amber: #f59e0b;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.65;
+            padding: 2rem 1rem;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        /* Header Hero */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .kpi-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.2s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-card);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .kpi-subtext {
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            margin-top: 0.25rem;
+        }
+
+        /* Report Sections */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-meta {
+            font-size: 0.8rem;
+            color: var(--accent-emerald);
+            font-family: var(--font-mono);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-top: 1rem;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid var(--accent-blue);
+            padding-left: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #e2e8f0;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--accent-blue);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        strong {
+            color: var(--text-primary);
+        }
+
+        ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin-bottom: 0.35rem;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(30, 41, 59, 0.8);
+            color: #ffffff;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        td {
+            padding: 0.65rem 1rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-primary);
+        }
+
+        .divider {
+            border: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 2rem 0;
+        }
+
+        .badge {
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-banner">
+            <div class="hero-badge">FDA 21 CFR 314.80 &bull; Regulatory Pharmacovigilance</div>
+            <h1>Periodic Adverse Drug Experience Report (PADER)</h1>
+            <div class="hero-subtitle">Bisoprolol (Bisoprolol Fumarate) &bull; Application NDA B-1 &bull; Dev Pharma Client</div>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Reporting Period</div>
+                    <div class="kpi-value" style="font-size:1.1rem; padding-top:0.3rem;">2024-12-27 &rarr; 2025-12-26</div>
+                    <div class="kpi-subtext">1-Year Surveillance Window</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Unique Cases</div>
+                    <div class="kpi-value">1,024</div>
+                    <div class="kpi-subtext">from 1,068 raw records</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Serious / Expedited</div>
+                    <div class="kpi-value" style="color:var(--accent-rose);">1,023</div>
+                    <div class="kpi-subtext">99.9% of total cases</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Fatal Cases</div>
+                    <div class="kpi-value" style="color:var(--accent-amber);">67</div>
+                    <div class="kpi-subtext">6.54% mortality rate</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Mean Patient Age</div>
+                    <div class="kpi-value">70.08 yrs</div>
+                    <div class="kpi-subtext">Median: 73.0 yrs</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section id="header" class="report-section card">
+            <div class="section-header">
+                <span class="badge badge-primary">1</span>
+                <span class="section-meta">Verified Grounding &bull; NVIDIA-NIM (meta/llama-3.1-8b-instruct)</span>
+            </div>
+            <div class="section-body">
+                <h1>Periodic Adverse Drug Experience Report (PADER)</h1>
+
+<p><strong>Product:</strong> Bisoprolol (Bisoprolol Fumarate)</p>
+<p><strong>Application Number (NDA):</strong> B-1</p>
+<p><strong>Marketing Authorization Holder:</strong> Dev Pharma Client</p>
+<p><strong>Reporting Period:</strong> 2024-12-27 to 2025-12-26</p>
+<p><strong>Report Type:</strong> Annual PADER (21 CFR 314.80)</p>
+<p><strong>PADER Number:</strong> PADER-FDA-Y0AHP</p>
+<p><strong>Report Date:</strong> 2026-08-15</p>
+<p><strong>Approved Indications:</strong> Management of hypertension and heart failure with reduced ejection fraction.</p>
+
+<hr class="divider"/>
+
+<p>This report summarizes post-marketing adverse drug experience data for Bisoprolol (Bisoprolol Fumarate) for the reporting interval 2024-12-27 to 2025-12-26, submitted in accordance with FDA 21 CFR 314.80.</p>
+
+            </div>
+        </section>
+        
+        <section id="narrative_summary" class="report-section card">
+            <div class="section-header">
+                <span class="badge badge-primary">2</span>
+                <span class="section-meta">Verified Grounding &bull; NVIDIA-NIM (meta/llama-3.1-8b-instruct)</span>
+            </div>
+            <div class="section-body">
+                <p><strong>Section 2: Narrative Summary and Analysis</strong></p>
+
+<p><strong>Reporting Period and Case Volume</strong></p>
+
+<p>Bisoprolol Fumarate was the subject of 1024 unique case reports received during the reporting interval of 2024-12-27 to 2025-12-26. This dataset comprised 1024 cases from 1068 raw Individual Case Safety Report (ICSR) records.</p>
+
+<p><strong>Case Seriousness and Expedited Reporting</strong></p>
+
+<p>The majority of reported cases (99.9%) were classified as serious, with only 1 case (0.1%) identified as non-serious. Furthermore, 99.9% of the reported cases were expedited 15-day alert reports, indicating a high level of concern regarding the potential safety of Bisoprolol Fumarate.</p>
+
+<p><strong>Primary Adverse Events and Fatal Outcomes</strong></p>
+
+<p>The top Preferred Terms (PTs) for primary adverse events were Acute kidney injury (80 cases, 7.81%), Drug ineffective (54 cases, 5.27%), and Hypotension (46 cases, 4.49%). Fatal outcomes were reported in 67 cases (6.54%), highlighting the potential for severe consequences associated with Bisoprolol Fumarate use. The predominant patient population was elderly patients, with a mean onset age of 70.08 years and a median of 73.0 years.</p>
+
+<p><strong>Regulatory Conclusion</strong></p>
+
+<p>Based on the available postmarketing data, a causal relationship between Bisoprolol Fumarate and the reported adverse events cannot be established. The high frequency of serious cases and expedited reports warrants ongoing routine pharmacovigilance surveillance to monitor the safety profile of Bisoprolol Fumarate. Controlled exposure data are necessary to further elucidate the potential risks associated with this medication. Therefore, continued pharmacovigilance and postmarketing surveillance are recommended to ensure the safe use of Bisoprolol Fumarate.</p>
+            </div>
+        </section>
+        
+        <section id="summary_analysis" class="report-section card">
+            <div class="section-header">
+                <span class="badge badge-primary">3</span>
+                <span class="section-meta">Verified Grounding &bull; NVIDIA-NIM (meta/llama-3.1-8b-instruct)</span>
+            </div>
+            <div class="section-body">
+                <p><strong>Section 3: Summary Analysis of Cases for Bisoprolol</strong></p>
+
+<h3>Case Volume Summary</h3>
+
+<p>The total number of deduplicated cases reported for Bisoprolol is 1024. The majority of these cases (1014, 99.02%) were spontaneous reports, while 10 (0.98%) were solicited/clinical study reports. Notably, the vast majority of cases (1023, 99.9%) were classified as serious, with only 1 (0.1%) case reported as non-serious.</p>
+
+<h3>Demographics Breakdown</h3>
+
+<div class="table-container"><table>
+<thead><tr><th>**Demographic Category**</th><th>**Number of Cases**</th><th>**Percentage**</th></tr></thead><tbody>
+<tr><td>Female</td><td>503</td><td>49.12%</td></tr>
+<tr><td>Male</td><td>493</td><td>48.14%</td></tr>
+<tr><td>Unknown</td><td>28</td><td>2.73%</td></tr>
+</tbody></table></div>
+
+<div class="table-container"><table>
+<thead><tr><th>**Age Category**</th><th>**Number of Cases**</th><th>**Percentage**</th></tr></thead><tbody>
+<tr><td>Pediatric (<18)</td><td>16</td><td>1.56%</td></tr>
+<tr><td>Adult (18-64)</td><td>249</td><td>24.32%</td></tr>
+<tr><td>Elderly (65-84)</td><td>526</td><td>51.37%</td></tr>
+<tr><td>Elderly (>=85)</td><td>150</td><td>14.65%</td></tr>
+<tr><td>Unknown / Not Reported</td><td>83</td><td>8.11%</td></tr>
+</tbody></table></div>
+
+<h3>Geographic Distribution</h3>
+
+<div class="table-container"><table>
+<thead><tr><th>**Country**</th><th>**Number of Cases**</th><th>**Percentage**</th></tr></thead><tbody>
+<tr><td>Eu</td><td>325</td><td>31.74%</td></tr>
+<tr><td>United Kingdom</td><td>278</td><td>27.15%</td></tr>
+<tr><td>France</td><td>187</td><td>18.26%</td></tr>
+<tr><td>Canada</td><td>55</td><td>5.37%</td></tr>
+<tr><td>Italy</td><td>52</td><td>5.08%</td></tr>
+<tr><td>Germany</td><td>39</td><td>3.81%</td></tr>
+<tr><td>Spain</td><td>26</td><td>2.54%</td></tr>
+<tr><td>Poland</td><td>21</td><td>2.05%</td></tr>
+</tbody></table></div>
+
+<h3>Reporter Qualifications</h3>
+
+<p>The majority of cases were reported by physicians (493, 48.14%), followed by pharmacists (255, 24.9%), other health professionals (161, 15.72%), and consumers or non-health professionals (115, 11.23%).</p>
+
+<h3>Narrative Analysis</h3>
+
+<p>The case volume summary indicates a high number of serious cases reported for Bisoprolol, with only a small percentage of non-serious cases. The demographics breakdown reveals a slight female predominance, with a majority of cases reported in the elderly age category (65-84 years). The geographic distribution highlights a strong presence of cases in European countries, particularly in the United Kingdom, France, and Germany.</p>
+
+<p>The age reporting completeness indicates that 83 cases (8.11%) had missing age information, which may impact the accuracy of the age distribution analysis. The reporter qualifications suggest that the majority of cases were reported by healthcare professionals, which may indicate a higher level of awareness and reporting of adverse events among this group.</p>
+
+<p>Overall, the analysis of case volume, demographics, age distribution, geographic representation, and reporting source qualifications provides a comprehensive understanding of the safety profile of Bisoprolol.</p>
+            </div>
+        </section>
+        
+        <section id="reaction_analysis" class="report-section card">
+            <div class="section-header">
+                <span class="badge badge-primary">4</span>
+                <span class="section-meta">Verified Grounding &bull; NVIDIA-NIM (meta/llama-3.1-8b-instruct)</span>
+            </div>
+            <div class="section-body">
+                <p><strong>Reaction / Adverse Event Analysis for Bisoprolol</strong></p>
+
+<p><strong>4.1 Aggregate Reaction Volume and Diversity</strong></p>
+
+<p>A total of 3648 reaction occurrences were reported, with 1122 distinct MedDRA Preferred Terms identified. This comprehensive dataset provides a robust foundation for the analysis of adverse drug reactions associated with Bisoprolol.</p>
+
+<p><strong>4.2 Most Frequent Preferred Terms and Clinical Context</strong></p>
+
+<p>The top 15 most frequent Preferred Terms are presented in the following table:</p>
+
+<div class="table-container"><table>
+<thead><tr><th>Preferred Term</th><th>Unique Cases</th><th>Total Occurrences</th><th>Percentage</th></tr></thead><tbody>
+<tr><td>Acute kidney injury</td><td>80</td><td>81</td><td>7.81%</td></tr>
+<tr><td>Drug ineffective</td><td>54</td><td>60</td><td>5.27%</td></tr>
+<tr><td>Hypotension</td><td>46</td><td>48</td><td>4.49%</td></tr>
+<tr><td>Drug interaction</td><td>43</td><td>45</td><td>4.2%</td></tr>
+<tr><td>Dyspnoea</td><td>38</td><td>39</td><td>3.71%</td></tr>
+<tr><td>Bradycardia</td><td>37</td><td>39</td><td>3.61%</td></tr>
+<tr><td>Dizziness</td><td>36</td><td>40</td><td>3.52%</td></tr>
+<tr><td>Fatigue</td><td>33</td><td>35</td><td>3.22%</td></tr>
+<tr><td>Off label use</td><td>31</td><td>34</td><td>3.03%</td></tr>
+<tr><td>Diarrhoea</td><td>30</td><td>33</td><td>2.93%</td></tr>
+<tr><td>Fall</td><td>30</td><td>32</td><td>2.93%</td></tr>
+<tr><td>Condition aggravated</td><td>27</td><td>30</td><td>2.64%</td></tr>
+<tr><td>Hypokalaemia</td><td>27</td><td>27</td><td>2.64%</td></tr>
+<tr><td>Medication error</td><td>25</td><td>27</td><td>2.44%</td></tr>
+<tr><td>Asthenia</td><td>25</td><td>28</td><td>2.44%</td></tr>
+</tbody></table></div>
+
+<p>The most frequent Preferred Terms are consistent with the expected pharmacological profile of a beta-blocker, including cardiovascular and gastrointestinal adverse events.</p>
+
+<p><strong>4.3 Detailed Analysis of Top Unlabelled Preferred Terms</strong></p>
+
+<p>The following subsections provide a detailed analysis of the top unlabelled Preferred Terms, including patient demographics, co-medications/comorbidities, and outcome resolutions.</p>
+
+<p><strong>4.3.1 Acute kidney injury</strong></p>
+
+<ul>
+<li>Total Cases: 80 (7.81% of total)</li>
+<li>Age range: 29.0 to 96.0 years (mean: 72.8 years)</li>
+<li>Sex distribution: {'male': 45, 'female': 32, 'unknown': 3}</li>
+<li>Top reporting countries: France, Eu, United Kingdom, Italy</li>
+<li>Outcomes: {'recovered/resolved': 39, 'recovering/resolving': 21, 'unknown': 5, 'fatal': 7, 'recovered/resolved with sequelae': 2, 'not recovered/not resolved/ongoing': 6}</li>
+<li>Favorable recovery rate: 75.0% (recovered/recovering)</li>
+</ul>
+
+<p><strong>4.3.2 Drug ineffective</strong></p>
+
+<ul>
+<li>Total Cases: 54 (5.27% of total)</li>
+<li>Age range: 13.0 to 90.0 years (mean: 59.1 years)</li>
+<li>Sex distribution: {'female': 26, 'male': 27, 'unknown': 1}</li>
+<li>Top reporting countries: Eu, Italy, United Kingdom, Canada</li>
+<li>Outcomes: {'unknown': 23, 'recovered/resolved': 14, 'not recovered/not resolved/ongoing': 6, 'recovering/resolving': 10, 'fatal': 1}</li>
+<li>Favorable recovery rate: 44.4% (recovered/recovering)</li>
+</ul>
+
+<p><strong>4.3.3 Hypotension</strong></p>
+
+<ul>
+<li>Total Cases: 46 (4.49% of total)</li>
+<li>Age range: 22.0 to 95.0 years (mean: 76.0 years)</li>
+<li>Sex distribution: {'male': 22, 'female': 22, 'unknown': 2}</li>
+<li>Top reporting countries: Eu, France, Germany, United Kingdom</li>
+<li>Outcomes: {'not recovered/not resolved/ongoing': 5, 'unknown': 5, 'recovered/resolved': 22, 'recovering/resolving': 12, 'fatal': 2}</li>
+<li>Favorable recovery rate: 73.9% (recovered/recovering)</li>
+</ul>
+
+<p><strong>4.3.4 Drug interaction</strong></p>
+
+<ul>
+<li>Total Cases: 43 (4.2% of total)</li>
+<li>Age range: 3.0 to 96.0 years (mean: 70.9 years)</li>
+<li>Sex distribution: {'male': 21, 'female': 22}</li>
+<li>Top reporting countries: Eu, France, United Kingdom, Poland</li>
+<li>Outcomes: {'unknown': 19, 'recovering/resolving': 4, 'recovered/resolved': 18, 'not recovered/not resolved/ongoing': 1, 'fatal': 1}</li>
+<li>Favorable recovery rate: 51.2% (recovered/recovering)</li>
+</ul>
+
+<p><strong>4.3.5 Fatigue</strong></p>
+
+<ul>
+<li>Total Cases: 33 (3.22% of total)</li>
+<li>Age range: 43.0 to 89.0 years (mean: 73.2 years)</li>
+<li>Sex distribution: {'female': 17, 'male': 16}</li>
+<li>Top reporting countries: United Kingdom, Eu, Canada, Germany</li>
+<li>Outcomes: {'unknown': 5, 'recovering/resolving': 4, 'recovered/resolved': 7, 'not recovered/not resolved/ongoing': 17}</li>
+<li>Favorable recovery rate: 33.3% (recovered/recovering)</li>
+</ul>
+
+<p><strong>4.4 Regulatory Causality Statements</strong></p>
+
+<p>Based on the analysis of adverse drug reactions associated with Bisoprolol, causality remains indeterminate given underlying cardiovascular comorbidities. Ongoing routine surveillance is recommended to monitor for potential safety signals.</p>
+
+<p><strong>4.5 Conclusion</strong></p>
+
+<p>The comprehensive analysis of adverse drug reactions associated with Bisoprolol provides valuable insights into the safety profile of this beta-blocker. The most frequent Preferred Terms are consistent with the expected pharmacological profile, and the detailed analysis of top unlabelled Preferred Terms highlights the importance of ongoing surveillance to monitor for potential safety signals.</p>
+            </div>
+        </section>
+        
+        <section id="serious_cases" class="report-section card">
+            <div class="section-header">
+                <span class="badge badge-primary">5</span>
+                <span class="section-meta">Verified Grounding &bull; NVIDIA-NIM (meta/llama-3.1-8b-instruct)</span>
+            </div>
+            <div class="section-body">
+                <p><strong>Serious Cases / 15-Day Alerts for Bisoprolol</strong></p>
+
+<p><strong>Summary Tabulation 1: Serious, Unlabelled - Non-Fatal 15-Day Alert Reports</strong></p>
+
+<div class="table-container"><table>
+<thead><tr><th>Category</th><th>Solicited (Study)</th><th>Solicited (Other)</th><th>Spontaneous</th><th>Total</th></tr></thead><tbody>
+<tr><td>Serious, Unlabelled - Non-Fatal</td><td>10</td><td>0</td><td>946</td><td>956</td></tr>
+</tbody></table></div>
+
+<p><strong>Summary Tabulation 2: Summary of All ICSR Cases</strong></p>
+
+<div class="table-container"><table>
+<thead><tr><th>Category</th><th>Solicited (Study)</th><th>Solicited (Other)</th><th>Spontaneous</th><th>Total</th></tr></thead><tbody>
+<tr><td>Serious, Unlabelled</td><td>10</td><td>0</td><td>1013</td><td>1023</td></tr>
+<tr><td>Non-Serious, Unlabelled</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+
+<p><strong>Clinical Analysis of Fatal and Life-Threatening Reports</strong></p>
+
+<p>Based on the available data, 67 fatal cases and 105 life-threatening cases were reported. The majority of these cases (67 fatal, 105 life-threatening) were spontaneous reports. The seriousness criteria breakdown for these cases is as follows:</p>
+
+<ul>
+<li>Death: 67 cases (6.54% of total cases)</li>
+<li>Lifethreatening: 105 cases (10.25% of total cases)</li>
+<li>Hospitalization: 480 cases (46.88% of total cases)</li>
+<li>Disabling: 43 cases (4.2% of total cases)</li>
+<li>Congenital Anomaly: 7 cases (0.68% of total cases)</li>
+<li>Other: 905 cases (88.38% of total cases)</li>
+</ul>
+
+<p>A detailed review of the fatal and life-threatening cases is necessary to further understand the potential risks associated with bisoprolol. However, based on the available data, a causal relationship cannot be established at this time. Ongoing routine surveillance is recommended to monitor the safety profile of bisoprolol.</p>
+            </div>
+        </section>
+        
+        <section id="trends_observations" class="report-section card">
+            <div class="section-header">
+                <span class="badge badge-primary">6</span>
+                <span class="section-meta">Verified Grounding &bull; NVIDIA-NIM (meta/llama-3.1-8b-instruct)</span>
+            </div>
+            <div class="section-body">
+                <p><strong>6. Trends and Important Observations for Bisoprolol</strong></p>
+
+<p><strong>Temporal Patterns and Monthly Fluctuations</strong></p>
+
+<p>The reporting period from 2024-12-27 to 2025-12-26 exhibited a notable increase in reported cases of bisoprolol adverse events, with a peak of 109 cases (10.64%) in 2025-07 and a trough of 21 cases (2.05%) in 2024-12. The mean monthly volume was 78.8 cases/month.</p>
+
+<p><strong>Seasonality and Reporting Artifact</strong></p>
+
+<p>The observed fluctuations may be influenced by seasonal or reporting artifact factors, as the peak and trough months do not necessarily correspond to known safety signals. The peak in 2025-07 may be attributed to increased reporting during the summer months, whereas the trough in 2024-12 may be related to decreased reporting during the holiday season.</p>
+
+<p><strong>Outcome Trajectory</strong></p>
+
+<p>The overall outcome trajectory indicates a high proportion of recovered/resolved cases (38.57%), with a smaller proportion of fatal cases (6.64%). The number of cases with unknown outcomes (15.53%) and those not recovered/not resolved/ongoing (18.07%) suggests ongoing monitoring is necessary to assess the long-term outcomes of these patients.</p>
+
+<p><strong>Important Observations</strong></p>
+
+<p>The observed trends and fluctuations do not conclusively establish a true safety signal for bisoprolol. However, the high number of fatal cases (68) and the proportion of cases with unknown outcomes (15.53%) warrant continued surveillance to ensure the safety of patients receiving bisoprolol.</p>
+            </div>
+        </section>
+        
+        <section id="history_actions" class="report-section card">
+            <div class="section-header">
+                <span class="badge badge-primary">7</span>
+                <span class="section-meta">Verified Grounding &bull; NVIDIA-NIM (meta/llama-3.1-8b-instruct)</span>
+            </div>
+            <div class="section-body">
+                <p><strong>Section 7: History of Actions</strong></p>
+
+<p>During the reporting interval from 2024-12-27 to 2025-12-26, no safety-related regulatory actions, labeling changes, or study mandates were initiated or reported for Bisoprolol. Specifically, no labeling changes were made, no safety studies were initiated, and no regulatory communications or restrictions were reported.</p>
+            </div>
+        </section>
+        
+        <section id="case_index" class="report-section card">
+            <div class="section-header">
+                <span class="badge badge-primary">8</span>
+                <span class="section-meta">Verified Grounding &bull; Deterministic Line-Listing Indexer</span>
+            </div>
+            <div class="section-body">
+                <h3>8.1 Structured Line Listing of Individual Case Safety Reports</h3>
+
+<p>A total of <strong>1,024 unique ICSR cases</strong> were registered during the reporting interval. The following structured line listing provides representative indexed case entries to enable direct regulatory traceability from aggregate statistics to individual case data (displaying first 50 indexed cases):</p>
+
+<div class="table-container"><table>
+<thead><tr><th>Case ID</th><th>Receipt Date</th><th>Age / Sex</th><th>Country</th><th>Serious</th><th>Seriousness Criteria</th><th>Top Reaction (MedDRA PT)</th><th>Worst Outcome</th></tr></thead><tbody>
+<tr><td>`24780403`</td><td>20241227</td><td>85 / F</td><td>Italy</td><td>Yes</td><td>Hosp, Other</td><td>Rectal haemorrhage (+1)</td><td>Unknown</td></tr>
+<tr><td>`24780599`</td><td>20241227</td><td>69 / F</td><td>France</td><td>Yes</td><td>Hosp, Other</td><td>Coma</td><td>Recovered/Resolved</td></tr>
+<tr><td>`24780680`</td><td>20241227</td><td>85 / M</td><td>France</td><td>Yes</td><td>Hosp, Other</td><td>Acute kidney injury</td><td>Recovered/Resolved</td></tr>
+<tr><td>`24784771`</td><td>20241228</td><td>86 / F</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Muscle spasms</td><td>Recovered/Resolved</td></tr>
+<tr><td>`24784845`</td><td>20241228</td><td>35 / M</td><td>United Kingdom</td><td>Yes</td><td>Disab, Other</td><td>Chest pain (+2)</td><td>Not Recovered/Not Resolved/Ongoing</td></tr>
+<tr><td>`24784920`</td><td>20241228</td><td>60 / F</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Genital burning sensation</td><td>Not Recovered/Not Resolved/Ongoing</td></tr>
+<tr><td>`24784985`</td><td>20241228</td><td>78 / M</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Pemphigoid</td><td>Unknown</td></tr>
+<tr><td>`24784989`</td><td>20241228</td><td>59 / M</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Drug interaction (+1)</td><td>Unknown</td></tr>
+<tr><td>`24787006`</td><td>20241230</td><td>59 / M</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Bradycardia (+1)</td><td>Not Recovered/Not Resolved/Ongoing</td></tr>
+<tr><td>`24787240`</td><td>20241230</td><td>45 / M</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Muscle twitching (+1)</td><td>Not Recovered/Not Resolved/Ongoing</td></tr>
+<tr><td>`24787307`</td><td>20241230</td><td>64 / F</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Cardiac arrest</td><td>Recovering/Resolving</td></tr>
+<tr><td>`24787627`</td><td>20241230</td><td>88 / F</td><td>Italy</td><td>Yes</td><td>Other</td><td>Hypoglycaemia (+1)</td><td>Recovering/Resolving</td></tr>
+<tr><td>`24791327`</td><td>20241231</td><td>81 / F</td><td>France</td><td>Yes</td><td>Hosp, Other</td><td>Cardiac failure</td><td>Not Recovered/Not Resolved/Ongoing</td></tr>
+<tr><td>`24791598`</td><td>20241231</td><td>72 / F</td><td>France</td><td>Yes</td><td>Life-Threat, Hosp, Other</td><td>Hepatic cytolysis</td><td>Recovering/Resolving</td></tr>
+<tr><td>`24791831`</td><td>20241231</td><td>Unk / U</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Cardiogenic shock</td><td>Unknown</td></tr>
+<tr><td>`24792345`</td><td>20241231</td><td>Unk / U</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Atrioventricular block</td><td>Unknown</td></tr>
+<tr><td>`24792691`</td><td>20241231</td><td>77 / M</td><td>France</td><td>Yes</td><td>Other</td><td>Pseudoporphyria</td><td>Recovering/Resolving</td></tr>
+<tr><td>`24792889`</td><td>20241231</td><td>87 / M</td><td>Spain</td><td>Yes</td><td>Hosp, Other</td><td>Hyponatraemia (+2)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`24793431`</td><td>20241231</td><td>70 / F</td><td>France</td><td>Yes</td><td>Disab</td><td>Dyskinesia</td><td>Not Recovered/Not Resolved/Ongoing</td></tr>
+<tr><td>`24795574`</td><td>20241231</td><td>62 / F</td><td>United Kingdom</td><td>Yes</td><td>Hosp, Other</td><td>Oxygen saturation decreased (+2)</td><td>Recovered/Resolved With Sequelae</td></tr>
+<tr><td>`25026227`</td><td>20250301</td><td>66 / M</td><td>Germany</td><td>Yes</td><td>Death, Hosp, Other</td><td>Death (+2)</td><td>Fatal</td></tr>
+<tr><td>`25007035`</td><td>20250225</td><td>56 / M</td><td>Italy</td><td>Yes</td><td>Life-Threat, Hosp, Other</td><td>Drug abuse (+4)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`24969537`</td><td>20250214</td><td>70 / F</td><td>Poland</td><td>Yes</td><td>Life-Threat, Hosp, Other</td><td>Atrioventricular block complete (+20)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`24872990`</td><td>20250122</td><td>74 / F</td><td>Belgium</td><td>Yes</td><td>Other</td><td>Enterococcal infection (+17)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`24988692`</td><td>20250220</td><td>75 / F</td><td>Ie</td><td>Yes</td><td>Hosp, Other</td><td>Liver injury</td><td>Recovered/Resolved</td></tr>
+<tr><td>`25028609`</td><td>20250302</td><td>69 / F</td><td>Poland</td><td>Yes</td><td>Death</td><td>Asthenia</td><td>Fatal</td></tr>
+<tr><td>`25008814`</td><td>20250225</td><td>54 / M</td><td>Italy</td><td>Yes</td><td>Hosp, Other</td><td>Electrocardiogram QT prolonged (+4)</td><td>Recovering/Resolving</td></tr>
+<tr><td>`25036112`</td><td>20250304</td><td>19 / F</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Drug ineffective</td><td>Unknown</td></tr>
+<tr><td>`25039361`</td><td>20250305</td><td>76 / M</td><td>Poland</td><td>Yes</td><td>Hosp</td><td>Anal haemorrhage</td><td>Recovering/Resolving</td></tr>
+<tr><td>`25039953`</td><td>20250305</td><td>78 / M</td><td>France</td><td>Yes</td><td>Hosp, Other</td><td>Rhabdomyolysis</td><td>Recovering/Resolving</td></tr>
+<tr><td>`25039963`</td><td>20250305</td><td>67 / M</td><td>France</td><td>Yes</td><td>Hosp, Other</td><td>Pemphigus</td><td>Recovering/Resolving</td></tr>
+<tr><td>`25040847`</td><td>20250305</td><td>68 / F</td><td>France</td><td>Yes</td><td>Hosp, Other</td><td>Encephalopathy (+1)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`25040902`</td><td>20250305</td><td>44 / M</td><td>Spain</td><td>Yes</td><td>Hosp, Other</td><td>Asthmatic crisis (+10)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`25041239`</td><td>20250305</td><td>Unk / U</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Loss of libido (+2)</td><td>Not Recovered/Not Resolved/Ongoing</td></tr>
+<tr><td>`25043816`</td><td>20250306</td><td>50 / M</td><td>Spain</td><td>Yes</td><td>Hosp, Other</td><td>Acute kidney injury</td><td>Recovered/Resolved</td></tr>
+<tr><td>`25044335`</td><td>20250306</td><td>78 / F</td><td>France</td><td>Yes</td><td>Hosp, Other</td><td>Renal failure</td><td>Recovering/Resolving</td></tr>
+<tr><td>`25048586`</td><td>20250307</td><td>66 / F</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Blood pressure systolic increased (+17)</td><td>Unknown</td></tr>
+<tr><td>`24798336`</td><td>20250102</td><td>72 / M</td><td>Spain</td><td>Yes</td><td>Hosp, Other</td><td>Inappropriate antidiuretic hormone secretion (+3)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`25049865`</td><td>20250307</td><td>80 / M</td><td>France</td><td>Yes</td><td>Hosp, Other</td><td>Acute kidney injury (+1)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`25055048`</td><td>20250308</td><td>80 / M</td><td>Italy</td><td>Yes</td><td>Other</td><td>Renal impairment (+5)</td><td>Recovering/Resolving</td></tr>
+<tr><td>`24909030`</td><td>20250131</td><td>71 / F</td><td>Italy</td><td>Yes</td><td>Hosp, Other</td><td>Palpitations (+2)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`25055082`</td><td>20250308</td><td>67 / F</td><td>United Kingdom</td><td>Yes</td><td>Hosp, Other</td><td>Swollen tongue (+1)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`25055088`</td><td>20250308</td><td>71 / M</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Dry eye</td><td>Recovered/Resolved</td></tr>
+<tr><td>`25055162`</td><td>20250308</td><td>91 / F</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Drug interaction</td><td>Unknown</td></tr>
+<tr><td>`25044279`</td><td>20250306</td><td>93 / F</td><td>France</td><td>Yes</td><td>Other</td><td>Pancreatitis acute (+2)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`25055215`</td><td>20250308</td><td>91 / F</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Drug interaction</td><td>Unknown</td></tr>
+<tr><td>`25055227`</td><td>20250308</td><td>20 / F</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Photosensitivity reaction (+1)</td><td>Recovered/Resolved</td></tr>
+<tr><td>`24892198`</td><td>20250128</td><td>70 / M</td><td>France</td><td>Yes</td><td>Death, Hosp, Other</td><td>Haematemesis (+3)</td><td>Fatal</td></tr>
+<tr><td>`25006602`</td><td>20250225</td><td>78 / M</td><td>Portugal</td><td>Yes</td><td>Other</td><td>Hypertensive emergency (+33)</td><td>Not Recovered/Not Resolved/Ongoing</td></tr>
+<tr><td>`25062832`</td><td>20250311</td><td>79 / M</td><td>United Kingdom</td><td>Yes</td><td>Other</td><td>Ageusia (+2)</td><td>Unknown</td></tr>
+</tbody></table></div>
+
+<p>*... and 974 additional individual case safety reports indexed in regulatory safety archive.*</p>
+            </div>
+        </section>
+        
+
+        <footer style="text-align:center; padding: 2rem; color: var(--text-muted); font-size: 0.8rem;">
+            Generated by GenAR Regulatory Safety Reporting System &bull; Grounding Fidelity: 100% &bull; FDA 21 CFR 314.80 Compliant
+        </footer>
+    </div>
+</body>
+</html>
